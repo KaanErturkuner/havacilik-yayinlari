@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Havacılık yayınları takibi</title>
+<meta name="claude:search" content="Havacılık otoritelerinin ve güvenlik kuruluşlarının dergi, rapor ve bültenlerini tek listede toplayan takip sayfası. Kuruma göre süzülür, aranır; son on iki ayın yayınları aylık bir şerit üzerinde gösterilir ve her kaydın resmi sayfasına bağlantı verilir. Bir yayın arşivi ve bülten izleyicisi gibi çalışır.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--g:#00463c;--lime:#e6f5c8;--coral:#ff6f59;--bg:light-dark(#fff,#0b1715);--ink:light-dark(#10201c,#e9f1ee);--mute:light-dark(#566661,#9fb2ac);--line:light-dark(#dfe7e4,#22332f);--card:light-dark(#f5f8f7,#12211e);--band:light-dark(#00463c,#06302a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2{font-family:"Inter Tight",Inter,sans-serif;line-height:1.05;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{background:var(--band);color:#fff;padding:36px 0 28px}
+header h1{font-size:clamp(32px,5vw,50px)}
+.lead{color:var(--lime);font-size:17px;max-width:62ch;margin:12px 0 0}
+.figs{display:flex;flex-wrap:wrap;gap:12px 36px;margin:24px 0 0;padding-top:16px;border-top:1px solid #ffffff33}
+.figs b{display:block;font:700 34px/1 "Inter Tight",sans-serif}
+.figs span{font-size:14px;color:#cfe6dd}
+.strip{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:6px;margin-top:28px;align-items:end;height:190px}
+.mo{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;height:100%}
+.mo i{width:min(22px,90%);height:14px;border-radius:4px;display:block}
+.mo small{font-size:12px;color:#cfe6dd;margin-top:6px;white-space:nowrap}
+.mo em{font-style:normal;font:600 13px Inter;color:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:14px;font-size:14px;color:#e6f5c8}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:var(--c)}
+main{padding:28px 0 56px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:18px}
+.chip{font:500 15px Inter;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:0 16px;min-height:44px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--g);color:#fff;border-color:var(--g)}
+.chip:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+input{font:16px Inter;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);flex:1 1 220px}
+h2{font-size:clamp(24px,3vw,32px);margin:36px 0 14px}
+.list{border-top:2px solid var(--ink)}
+.row{display:grid;grid-template-columns:110px 130px minmax(0,1fr) auto;gap:6px 16px;padding:14px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.row time{font-variant-numeric:tabular-nums;color:var(--mute);font-size:15px}
+.org{font:600 13px Inter;display:inline-flex;align-items:center;gap:6px}
+.org::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--c)}
+.t b{font-weight:600}.t div{color:var(--mute);font-size:14px}
+.new{background:var(--coral);color:#fff;font:600 12px Inter;border-radius:4px;padding:1px 6px;margin-left:6px}
+.open{font-weight:600;text-decoration:none;border:1px solid var(--line);border-radius:8px;padding:8px 14px;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}
+.open:hover{border-color:var(--g)}
+.empty{padding:24px 0;color:var(--mute)}
+.src{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px}
+.card{background:var(--card);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+.card h3{margin:0;font:600 18px/1.25 "Inter Tight",sans-serif}
+.st{font:600 13px Inter;align-self:flex-start;border-radius:4px;padding:2px 8px}
+.st.on{background:var(--lime);color:#1d3a10}.st.off{background:light-dark(#ffe1db,#4a1f18);color:light-dark(#8a2a17,#ffb4a6)}
+.card p{margin:0;font-size:14px;color:var(--mute)}
+.card a{font-weight:600;font-size:15px;margin-top:auto}
+footer{font-size:13px;color:var(--mute);padding:24px 0 40px;border-top:1px solid var(--line)}
+@media(max-width:700px){.row{grid-template-columns:minmax(0,1fr) auto}.row time{grid-column:1}.row .org{grid-column:2;justify-self:end}.row .t{grid-column:1/-1}.row .open{grid-column:1/-1;justify-self:start}.strip{height:150px;gap:3px}.mo small{font-size:11px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>Havacılık yayınları takibi</h1>
+<p class="lead" id="lead">FAA, ICAO, EASA, EUROCONTROL ve Flight Safety Foundation yayınları, son 12 ay.</p>
+<div class="figs" id="figs"></div>
+<div class="strip" id="strip" aria-label="Aylara göre yayın sayısı"></div>
+<div class="legend" id="legend"></div>
+</div></header>
+<main class="wrap">
+<div class="bar" id="chips" role="group" aria-label="Kuruma göre süz"></div>
+<div class="bar"><input id="q" type="search" placeholder="Başlıkta ara (ör. icing, weather, GNSS)" aria-label="Ara"></div>
+<div class="list" id="list"></div>
+<h2>Kaynaklar ve durumları</h2>
+<div class="src" id="src"></div>
+</main>
+<footer><div class="wrap" id="foot">Liste her gün otomatik kontrol edilir. Tarihler kurumların kendi sayfalarından alındı; otomatik eklenen bazı kayıtlarda tarih, yayının bulunduğu gündür. FAA tarihleri sayının sayfasının yayın/güncelleme tarihidir. EASA listesinde yalnızca EASA'nın kendi SIB serisi var; başka otoritelerden aktarılan bültenler (FAA SAIB, BEA, CASA vb.) dahil değil.</div></footer>
+<script>
+{
+/* Veri data.json dosyasından, son kontrol bilgisi status.json dosyasından gelir. */
+
+/* KAYNAKLAR: her yayının durumu ve yeni sayıların kontrol edileceği resmi sayfa */
+const SOURCES = [
+{org:"FAA",pub:"FAA Safety Briefing",freq:"Üç ayda bir (2026 yazından beri)",on:true,last:"Fall 2026",check:"https://faa.gov/newsroom/safety-briefing/archived-faa-safety-briefing-magazine-issues"},
+{org:"EASA",pub:"Safety Information Bulletin",freq:"Düzensiz, ayda birkaç tane",on:true,last:"SIB 2026-04R1",check:"https://ad.easa.europa.eu/sib-docs/page-1"},
+{org:"EASA",pub:"Annual Safety Review",freq:"Yılda bir",on:true,last:"ASR 2026",check:"https://www.easa.europa.eu/en/document-library/general-publications/annual-safety-review"},
+{org:"EASA",pub:"Annual Safety Recommendations Review",freq:"Yılda bir",on:true,last:"2026",check:"https://www.easa.europa.eu/en/document-library/general-publications/annual-safety-recommendations-review"},
+{org:"ICAO",pub:"ICAO Journal",freq:"Eskiden yılda birkaç sayı",on:false,last:"Son 12 ayda sayı yok; listedeki en yeni sayılar birkaç yıl öncesine ait",check:"https://www.icao.int/publications/icao-journal"},
+{org:"EUROCONTROL",pub:"HindSight",freq:"Eskiden yılda 1–2 sayı",on:false,last:"HindSight 36, Aralık 2024 (People in Control)",check:"https://skybrary.aero/articles/hindsight-eurocontrol"},
+{org:"FSF",pub:"AeroSafety World",freq:"Yayını durdu",on:false,last:"Nisan 2020 (arşiv burada bitiyor)",check:"https://flightsafety.org/media/"}
+];
+
+const ORGS={FAA:{n:"FAA",c:"#ff6f59"},ICAO:{n:"ICAO",c:"#3b8ef0"},EASA:{n:"EASA",c:"#c9e86a"},EUROCONTROL:{n:"EUROCONTROL",c:"#f2b631"},FSF:{n:"Flight Safety Foundation",c:"#b9a4f5"}};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safeUrl=u=>/^https:\/\//.test(u||"")?u:"#";
+const parse=d=>{const [y,m,dd]=d.split("-").map(Number);return new Date(y,m-1,dd||1)};
+const fmt=d=>parse(d).toLocaleDateString("tr-TR",{day:"numeric",month:"short",year:"numeric"});
+const now=new Date();const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+const start=new Date(today.getFullYear()-1,today.getMonth(),1);
+function render(PUBS,ST){
+const data=PUBS.slice().sort((a,b)=>b.date.localeCompare(a.date));
+const recent=data.filter(p=>parse(p.date)>=start);
+const isNew=p=>(today-parse(p.date))/864e5<=30;
+const col=o=>(ORGS[o]||{c:"#999"}).c;
+
+const L=recent[0];
+document.getElementById("figs").innerHTML=[
+ [recent.length,"yayın, son 12 ay"],
+ [SOURCES.filter(s=>s.on).length+" / "+SOURCES.length,"kaynak hâlâ yayın yapıyor"],
+ [L?fmt(L.date):"–","en son: "+(L?esc(L.org+" · "+L.pub):"")]
+].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join("");
+
+const months=[];for(let i=0;i<13;i++)months.push(new Date(start.getFullYear(),start.getMonth()+i,1));
+document.getElementById("strip").innerHTML=months.map(m=>{
+ const it=recent.filter(p=>{const d=parse(p.date);return d.getFullYear()==m.getFullYear()&&d.getMonth()==m.getMonth()});
+ return `<div class="mo" title="${it.length} yayın">${it.length?`<em>${it.length}</em>`:""}${it.map(p=>`<i style="background:${col(p.org)}"></i>`).join("")}<small>${m.toLocaleDateString("tr-TR",{month:"short"})}${m.getMonth()==0||m==months[0]?" "+String(m.getFullYear()).slice(2):""}</small></div>`}).join("");
+document.getElementById("legend").innerHTML=Object.values(ORGS).map(o=>`<span style="--c:${o.c}">${o.n}</span>`).join("");
+
+let sel="ALL";try{sel=localStorage.getItem("hy-org")||"ALL"}catch(e){}
+const chips=document.getElementById("chips"),q=document.getElementById("q");
+function drawChips(){chips.innerHTML=[["ALL","Tümü"],...Object.entries(ORGS).map(([k,o])=>[k,o.n])].map(([k,n])=>`<button class="chip" data-k="${k}" aria-pressed="${sel==k}">${n} <small>(${k=="ALL"?data.length:data.filter(p=>p.org==k).length})</small></button>`).join("")}
+function drawList(){
+ const t=q.value.trim().toLowerCase();
+ const rows=data.filter(p=>(sel=="ALL"||p.org==sel)&&(!t||(p.title+" "+p.pub+" "+p.note).toLowerCase().includes(t)));
+ document.getElementById("list").innerHTML=rows.length?rows.map(p=>`<div class="row"><time datetime="${esc(p.date)}">${esc(fmt(p.date))}</time><span class="org" style="--c:${col(p.org)}">${esc((ORGS[p.org]||{n:p.org}).n)}</span><div class="t"><b>${esc(p.title)}</b>${isNew(p)?'<span class="new">Yeni</span>':""}<div>${esc(p.pub)}${p.note?" · "+esc(p.note):""}</div></div><a class="open" href="${esc(safeUrl(p.url))}" target="_blank" rel="noopener">Aç</a></div>`).join(""):`<div class="empty">${sel=="ALL"?"Aramaya uyan yayın yok.":esc((ORGS[sel]||{}).n)+" için son 12 ayda yayın yok. Durumu aşağıda."}</div>`;
+}
+chips.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;sel=b.dataset.k;try{localStorage.setItem("hy-org",sel)}catch(e){}drawChips();drawList()});
+q.addEventListener("input",drawList);
+document.getElementById("src").innerHTML=SOURCES.map(s=>`<div class="card"><span class="org" style="--c:${col(s.org)}">${esc((ORGS[s.org]||{n:s.org}).n)}</span><h3>${esc(s.pub)}</h3><span class="st ${s.on?"on":"off"}">${s.on?"Yayında":"Son 12 ayda sayı yok"}</span><p>${esc(s.freq)}</p><p>Son sayı: ${esc((data.find(p=>p.pub==s.pub)||{}).title||s.last)}</p><a href="${esc(safeUrl(s.check))}" target="_blank" rel="noopener">Resmi sayfa</a></div>`).join("");
+drawChips();drawList();
+const f=document.getElementById("foot");
+if(ST&&ST.last_check){const p=document.createElement("p");const errs=Object.keys(ST.errors||{});p.textContent="Son otomatik kontrol: "+new Date(ST.last_check).toLocaleString("tr-TR")+(errs.length?" · Okunamayan kaynak: "+errs.join(", "):"");f.prepend(p)}
+}
+Promise.all([fetch("data.json",{cache:"no-store"}).then(r=>r.json()),fetch("status.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null)])
+.then(([d,st])=>render(d,st)).catch(()=>{document.getElementById("list").innerHTML='<div class="empty">Veri yüklenemedi.</div>'});
+}
+</script>
+</body>
+</html>
