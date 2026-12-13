@@ -41,10 +41,13 @@ SOURCES = [
          text=r"^Annual Safety Recommendations Review \d{4}$"),
     dict(id="icao-journal", org="ICAO", pub="ICAO Journal", kind="links",
          url="https://www.icao.int/publications/icao-journal",
-         href=r"/publications/no-[0-9-]+/?$"),
+         href=r"/publications/no-[0-9-]+/?$",
+         textpat=r"No\.\s*\d+\s+([A-Z0-9][A-Z0-9,'’&:\-]*(?:\s+[A-Z0-9][A-Z0-9,'’&:\-]*)+)(?=\s+[A-Z]?[a-z]|\s*$)", title_fmt="ICAO Journal: {0}"),
     dict(id="hindsight", org="EUROCONTROL", pub="HindSight", kind="links",
          url="https://skybrary.aero/articles/hindsight-eurocontrol",
-         href=r"hindsight-?\d+", text=r"^Hind[Ss]ight\s*\d+"),
+         href=r"hindsight-?\d+", text=r"^Hind[Ss]ight\s*\d+",
+         textpat=r"Hind[Ss]ight\s*(\d{2,3})\b", title_fmt="HindSight {0}",
+         url_fmt="https://skybrary.aero/articles/hindsight-{0}"),
     dict(id="aerosafety-world", org="FSF", pub="AeroSafety World", kind="links",
          url="https://flightsafety.org/aerosafety-world/past-issues/",
          href=r"(aerosafety|asw)[^\s]*20\d\d"),
@@ -81,6 +84,12 @@ def scan_links(src, page):
             continue
         if len(title) > len(found.get(url, {}).get("title", "")):
             found[url] = {"key": url, "title": title or url.rsplit("/", 1)[-1], "url": url, "date": None}
+    if not found and src.get("textpat"):  # bağlantı yoksa sayfa metnindeki adlardan tanı
+        for m in re.finditer(src["textpat"], clean(page)):
+            name = m.group(1).strip()
+            key = "text:" + name
+            found[key] = {"key": key, "title": src.get("title_fmt", "{0}").format(name),
+                          "url": src.get("url_fmt", src["url"]).format(name), "date": None}
     return list(found.values())
 
 
