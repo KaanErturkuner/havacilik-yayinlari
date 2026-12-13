@@ -1,15 +1,14 @@
 {
-  "last_check": "2026-12-13T06:46:58+00:00",
+  "last_check": "2026-12-13T06:48:39+00:00",
   "ok": [
     "faa-safety-briefing",
     "easa-sib",
     "easa-asr",
     "easa-asrr",
     "icao-journal",
+    "hindsight",
     "aerosafety-world"
   ],
-  "errors": {
-    "hindsight": "Sayfada tanınan yayın bulunamadı (sayfa yapısı değişmiş olabilir)"
-  },
+  "errors": {},
   "new": 0
 }

@@ -196,5 +196,12 @@
   "icao-journal": [
     "text:AVIATION FOR A BETTER FUTURE",
     "text:AVSEC ACTION"
+  ],
+  "hindsight": [
+    "https://www.eurocontrol.int/publication/hindsight-spring-2021",
+    "https://www.eurocontrol.int/publication/hindsight-summer-2023",
+    "https://www.eurocontrol.int/publication/hindsight-winter-2021",
+    "https://www.eurocontrol.int/publication/hindsight-winter-2022",
+    "https://www.eurocontrol.int/publication/hindsight-winter-2024"
   ]
 }
