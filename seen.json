@@ -192,5 +192,9 @@
     "https://flightsafety.org/asw-issue/aviationsafety-world-july-2006",
     "https://flightsafety.org/asw-issue/aviationsafety-world-november-2006",
     "https://flightsafety.org/asw-issue/aviationsafety-world-september-2006"
+  ],
+  "icao-journal": [
+    "text:AVIATION FOR A BETTER FUTURE",
+    "text:AVSEC ACTION"
   ]
 }
