@@ -45,7 +45,8 @@ SOURCES = [
          textpat=r"No\.\s*\d+\s+([A-Z0-9][A-Z0-9,'’&:\-]*(?:\s+[A-Z0-9][A-Z0-9,'’&:\-]*)+)(?=\s+[A-Z]?[a-z]|\s*$)", title_fmt="ICAO Journal: {0}"),
     dict(id="hindsight", org="EUROCONTROL", pub="HindSight", kind="links",
          url="https://skybrary.aero/articles/hindsight-eurocontrol",
-         href=r"hindsight-?\d+", text=r"^Hind[Ss]ight\s*\d+",
+         extra_urls=["https://www.eurocontrol.int/keyword/activity/safety"],
+         href=r"(hindsight-?\d+|/publication/hindsight-)", text=r"^Hind[Ss]ight\s*\d+",
          textpat=r"Hind[Ss]ight\s*(\d{2,3})\b", title_fmt="HindSight {0}",
          url_fmt="https://skybrary.aero/articles/hindsight-{0}"),
     dict(id="aerosafety-world", org="FSF", pub="AeroSafety World", kind="links",
@@ -169,11 +170,17 @@ def main():
     new_items, errors, ok = [], {}, []
 
     for src in SOURCES:
-        try:
-            page = fetch(src["url"])
-            items = scan_links(src, page) if src["kind"] == "links" else scan_easa_sib(src, page)
-        except Exception as e:  # noqa: BLE001 - bir kaynak bozulursa diğerleri devam eder
-            errors[src["id"]] = f"{type(e).__name__}: {e}"[:300]
+        items, errs = [], []
+        for url in [src["url"]] + src.get("extra_urls", []):
+            try:
+                page = fetch(url)
+                s2 = dict(src, url=url)
+                items += scan_links(s2, page) if src["kind"] == "links" else scan_easa_sib(s2, page)
+            except Exception as e:  # noqa: BLE001 - bir kaynak bozulursa diğerleri devam eder
+                errs.append(f"{url}: {type(e).__name__}: {e}"[:300])
+        items = list({it["key"]: it for it in items}.values())
+        if errs and not items:
+            errors[src["id"]] = " | ".join(errs)
             continue
         if not items:
             errors[src["id"]] = "Sayfada tanınan yayın bulunamadı (sayfa yapısı değişmiş olabilir)"
