@@ -1,5 +1,5 @@
 {
-  "last_check": "2026-12-13T06:48:39+00:00",
+  "last_check": "2026-12-14T21:55:37+00:00",
   "ok": [
     "faa-safety-briefing",
     "easa-sib",
@@ -10,5 +10,5 @@
     "aerosafety-world"
   ],
   "errors": {},
-  "new": 0
+  "new": 1
 }
