@@ -22,7 +22,9 @@ UA = ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
 MAX_NEW = 8  # bir kaynakta bundan fazla "yeni" çıkarsa sayfa yapısı değişmiş say, mail atma
 
 ORG_NAMES = {"FAA": "FAA", "ICAO": "ICAO", "EASA": "EASA",
-             "EUROCONTROL": "EUROCONTROL", "FSF": "Flight Safety Foundation"}
+             "EUROCONTROL": "EUROCONTROL", "FSF": "Flight Safety Foundation",
+             "AAIB": "AAIB (İngiltere)", "BEA": "BEA (Fransa)", "TSB": "TSB (Kanada)",
+             "NASA": "NASA"}
 
 # kind="links": sayfadaki <a> bağlantıları, href veya metin desenine uyanlar
 # kind="easa_sib": EASA bülten tablosu, sadece EASA'nın kendi YYYY-NN serisi
@@ -52,8 +54,23 @@ SOURCES = [
     dict(id="aerosafety-world", org="FSF", pub="AeroSafety World", kind="links",
          url="https://flightsafety.org/aerosafety-world/past-issues/",
          href=r"(aerosafety|asw)[^\s]*20\d\d"),
+    dict(id="aaib-reports", org="AAIB", pub="AAIB Investigation Report", kind="links",
+         url="https://www.gov.uk/aaib-reports",
+         href=r"/aaib-reports/aaib-investigation-to-[a-z0-9-]+$"),
+    dict(id="bea-notified", org="BEA", pub="BEA Notified Event", kind="links",
+         url="https://bea.aero/en/investigation-reports/notified-events/",
+         href=r"/investigation-reports/notified-events/detail/[a-z0-9-]+$"),
+    dict(id="tsb-aviation", org="TSB", pub="TSB Investigation Report", kind="links",
+         url="https://www.tsb.gc.ca/eng/rapports-reports/aviation/index.html",
+         href=r"/eng/enquetes-investigations/aviation/\d{4}/[a-z0-9]+/[a-z0-9]+\.html$"),
+    dict(id="asrs-callback", org="NASA", pub="ASRS CALLBACK", kind="links",
+         url="https://asrs.arc.nasa.gov/publications/callback.html",
+         href=r"/callback/cb_(\d+)\.html$", title_fmt="ASRS CALLBACK No. {0}"),
 ]
 
+A_TAG_RE = re.compile(r"<a\b([^>]*)>(.*?)</a>", re.S | re.I)
+HREF_RE = re.compile(r"href\s*=\s*[\"']([^\"']+)[\"']", re.I)
+TITLE_ATTR_RE = re.compile(r"\btitle\s*=\s*[\"']([^\"']+)[\"']", re.I)
 A_RE = re.compile(r"<a\b[^>]*?href\s*=\s*[\"']([^\"']+)[\"'][^>]*>(.*?)</a>", re.S | re.I)
 TR_RE = re.compile(r"<tr\b.*?</tr>", re.S | re.I)
 TD_RE = re.compile(r"<t[dh]\b[^>]*>(.*?)</t[dh]>", re.S | re.I)
@@ -76,13 +93,20 @@ def norm(url):
 
 def scan_links(src, page):
     found = {}
-    for href, inner in A_RE.findall(page):
-        url = norm(urljoin(src["url"], html.unescape(href)))
-        title = clean(inner)
-        ok = bool(src.get("href") and re.search(src["href"], url, re.I))
+    for attrs, inner in A_TAG_RE.findall(page):
+        hm = HREF_RE.search(attrs)
+        if not hm:
+            continue
+        url = norm(urljoin(src["url"], html.unescape(hm.group(1))))
+        tm = TITLE_ATTR_RE.search(attrs)
+        title = clean(inner) or (clean(tm.group(1)) if tm else "")
+        m = re.search(src["href"], url, re.I) if src.get("href") else None
+        ok = bool(m)
         ok = ok or bool(src.get("text") and re.search(src["text"], title))
         if not ok or url == norm(src["url"]):
             continue
+        if m and m.groups() and src.get("title_fmt"):
+            title = src["title_fmt"].format(*m.groups())
         if len(title) > len(found.get(url, {}).get("title", "")):
             found[url] = {"key": url, "title": title or url.rsplit("/", 1)[-1], "url": url, "date": None}
     if not found and src.get("textpat"):  # bağlantı yoksa sayfa metnindeki adlardan tanı

@@ -59,7 +59,7 @@ footer{font-size:13px;color:var(--mute);padding:24px 0 40px;border-top:1px solid
 <body>
 <header><div class="wrap">
 <h1>Havacılık yayınları takibi</h1>
-<p class="lead" id="lead">FAA, ICAO, EASA, EUROCONTROL ve Flight Safety Foundation yayınları, son 12 ay.</p>
+<p class="lead" id="lead">FAA, ICAO, EASA, EUROCONTROL, Flight Safety Foundation, AAIB, BEA, TSB ve NASA ASRS yayınları, son 12 ay.</p>
 <div class="figs" id="figs"></div>
 <div class="strip" id="strip" aria-label="Aylara göre yayın sayısı"></div>
 <div class="legend" id="legend"></div>
@@ -84,10 +84,14 @@ const SOURCES = [
 {org:"EASA",pub:"Annual Safety Recommendations Review",freq:"Yılda bir",on:true,last:"2026",check:"https://www.easa.europa.eu/en/document-library/general-publications/annual-safety-recommendations-review"},
 {org:"ICAO",pub:"ICAO Journal",freq:"Eskiden yılda birkaç sayı",on:false,last:"Son 12 ayda sayı yok; listedeki en yeni sayılar birkaç yıl öncesine ait",check:"https://www.icao.int/publications/icao-journal"},
 {org:"EUROCONTROL",pub:"HindSight",freq:"Eskiden yılda 1–2 sayı",on:false,last:"HindSight 36, Aralık 2024 (People in Control)",check:"https://skybrary.aero/articles/hindsight-eurocontrol"},
-{org:"FSF",pub:"AeroSafety World",freq:"Yayını durdu",on:false,last:"Nisan 2020 (arşiv burada bitiyor)",check:"https://flightsafety.org/media/"}
+{org:"FSF",pub:"AeroSafety World",freq:"Yayını durdu",on:false,last:"Nisan 2020 (arşiv burada bitiyor)",check:"https://flightsafety.org/media/"},
+{org:"AAIB",pub:"AAIB Investigation Report",freq:"Düzensiz",on:true,last:"—",check:"https://www.gov.uk/aaib-reports"},
+{org:"BEA",pub:"BEA Notified Event",freq:"Düzensiz, bildirilen olaylar",on:true,last:"—",check:"https://bea.aero/en/investigation-reports/notified-events/"},
+{org:"TSB",pub:"TSB Investigation Report",freq:"Düzensiz",on:true,last:"—",check:"https://www.tsb.gc.ca/eng/rapports-reports/aviation/index.html"},
+{org:"NASA",pub:"ASRS CALLBACK",freq:"Aylık",on:true,last:"—",check:"https://asrs.arc.nasa.gov/publications/callback.html"}
 ];
 
-const ORGS={FAA:{n:"FAA",c:"#ff6f59"},ICAO:{n:"ICAO",c:"#3b8ef0"},EASA:{n:"EASA",c:"#c9e86a"},EUROCONTROL:{n:"EUROCONTROL",c:"#f2b631"},FSF:{n:"Flight Safety Foundation",c:"#b9a4f5"}};
+const ORGS={FAA:{n:"FAA",c:"#ff6f59"},ICAO:{n:"ICAO",c:"#3b8ef0"},EASA:{n:"EASA",c:"#c9e86a"},EUROCONTROL:{n:"EUROCONTROL",c:"#f2b631"},FSF:{n:"Flight Safety Foundation",c:"#b9a4f5"},AAIB:{n:"AAIB (İngiltere)",c:"#4fd1c5"},BEA:{n:"BEA (Fransa)",c:"#f78fb3"},TSB:{n:"TSB (Kanada)",c:"#ffa94d"},NASA:{n:"NASA",c:"#a0aec0"}};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const safeUrl=u=>/^https:\/\//.test(u||"")?u:"#";
 const parse=d=>{const [y,m,dd]=d.split("-").map(Number);return new Date(y,m-1,dd||1)};

@@ -1,10 +1,10 @@
 # Havacılık yayınları
 
-FAA, ICAO, EASA, EUROCONTROL ve Flight Safety Foundation yayınlarını listeleyen site. GitHub Actions her gün resmi sayfaları tarar, yeni sayıyı `data.json` dosyasına ekler ve mail atar.
+FAA, ICAO, EASA, EUROCONTROL, Flight Safety Foundation, AAIB, BEA, TSB ve NASA ASRS yayınlarını (dergi sayıları ve kaza/olay raporları) listeleyen site. GitHub Actions her gün resmi sayfaları tarar, yeni sayıyı `data.json` dosyasına ekler ve mail atar.
 
 ## Dosyalar
 - `index.html`: site (GitHub Pages)
-- `data.json`: yayın listesi. Alanlar: `org` (FAA, ICAO, EASA, EUROCONTROL, FSF), `pub`, `title`, `date` (YYYY-AA-GG), `url`, `note`
+- `data.json`: yayın listesi. Alanlar: `org` (FAA, ICAO, EASA, EUROCONTROL, FSF, AAIB, BEA, TSB, NASA), `pub`, `title`, `date` (YYYY-AA-GG), `url`, `note`
 - `scripts/check.py`: günlük tarama ve mail
 - `seen.json`, `status.json`: taramanın kendi kayıtları (otomatik)
 
