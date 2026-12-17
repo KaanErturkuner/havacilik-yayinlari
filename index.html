@@ -22,7 +22,7 @@ header h1{font-size:clamp(32px,5vw,50px)}
 .figs b{display:block;font:700 34px/1 "Inter Tight",sans-serif}
 .figs span{font-size:14px;color:#cfe6dd}
 .strip{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:6px;margin-top:28px;align-items:end;height:190px}
-.mo{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;height:100%}
+.mo{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;height:100%;overflow:hidden}
 .mo i{width:min(22px,90%);height:14px;border-radius:4px;display:block}
 .mo small{font-size:12px;color:#cfe6dd;margin-top:6px;white-space:nowrap}
 .mo em{font-style:normal;font:600 13px Inter;color:#fff}
@@ -115,7 +115,7 @@ document.getElementById("figs").innerHTML=[
 const months=[];for(let i=0;i<13;i++)months.push(new Date(start.getFullYear(),start.getMonth()+i,1));
 document.getElementById("strip").innerHTML=months.map(m=>{
  const it=recent.filter(p=>{const d=parse(p.date);return d.getFullYear()==m.getFullYear()&&d.getMonth()==m.getMonth()});
- return `<div class="mo" title="${it.length} yayın">${it.length?`<em>${it.length}</em>`:""}${it.map(p=>`<i style="background:${col(p.org)}"></i>`).join("")}<small>${m.toLocaleDateString("tr-TR",{month:"short"})}${m.getMonth()==0||m==months[0]?" "+String(m.getFullYear()).slice(2):""}</small></div>`}).join("");
+ return `<div class="mo" title="${it.length} yayın">${it.length?`<em>${it.length}</em>`:""}${it.slice(0,8).map(p=>`<i style="background:${col(p.org)}"></i>`).join("")}<small>${m.toLocaleDateString("tr-TR",{month:"short"})}${m.getMonth()==0||m==months[0]?" "+String(m.getFullYear()).slice(2):""}</small></div>`}).join("");
 document.getElementById("legend").innerHTML=Object.values(ORGS).map(o=>`<span style="--c:${o.c}">${o.n}</span>`).join("");
 
 let sel="ALL";try{sel=localStorage.getItem("hy-org")||"ALL"}catch(e){}
