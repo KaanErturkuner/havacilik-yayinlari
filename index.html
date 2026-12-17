@@ -59,7 +59,7 @@ footer{font-size:13px;color:var(--mute);padding:24px 0 40px;border-top:1px solid
 <body>
 <header><div class="wrap">
 <h1>Havacılık yayınları takibi</h1>
-<p class="lead" id="lead">FAA, ICAO, EASA, EUROCONTROL, Flight Safety Foundation, AAIB, BEA, TSB ve NASA ASRS yayınları, son 12 ay.</p>
+<p class="lead" id="lead">FAA, ICAO, EASA, EUROCONTROL, Flight Safety Foundation, AAIB, BEA, TSB, NASA ASRS ve NTSB yayınları, son 12 ay.</p>
 <div class="figs" id="figs"></div>
 <div class="strip" id="strip" aria-label="Aylara göre yayın sayısı"></div>
 <div class="legend" id="legend"></div>
@@ -88,10 +88,11 @@ const SOURCES = [
 {org:"AAIB",pub:"AAIB Investigation Report",freq:"Düzensiz",on:true,last:"—",check:"https://www.gov.uk/aaib-reports"},
 {org:"BEA",pub:"BEA Notified Event",freq:"Düzensiz, bildirilen olaylar",on:true,last:"—",check:"https://bea.aero/en/investigation-reports/notified-events/"},
 {org:"TSB",pub:"TSB Investigation Report",freq:"Düzensiz",on:true,last:"—",check:"https://www.tsb.gc.ca/eng/rapports-reports/aviation/index.html"},
-{org:"NASA",pub:"ASRS CALLBACK",freq:"Aylık",on:true,last:"—",check:"https://asrs.arc.nasa.gov/publications/callback.html"}
+{org:"NASA",pub:"ASRS CALLBACK",freq:"Aylık",on:true,last:"—",check:"https://asrs.arc.nasa.gov/publications/callback.html"},
+{org:"NTSB",pub:"NTSB Aviation Investigation Report",freq:"Yılda birkaç rapor",on:true,last:"—",check:"https://www.ntsb.gov/investigations/AccidentReports/Pages/aviation_reports.aspx"}
 ];
 
-const ORGS={FAA:{n:"FAA",c:"#ff6f59"},ICAO:{n:"ICAO",c:"#3b8ef0"},EASA:{n:"EASA",c:"#c9e86a"},EUROCONTROL:{n:"EUROCONTROL",c:"#f2b631"},FSF:{n:"Flight Safety Foundation",c:"#b9a4f5"},AAIB:{n:"AAIB (İngiltere)",c:"#4fd1c5"},BEA:{n:"BEA (Fransa)",c:"#f78fb3"},TSB:{n:"TSB (Kanada)",c:"#ffa94d"},NASA:{n:"NASA",c:"#a0aec0"}};
+const ORGS={FAA:{n:"FAA",c:"#ff6f59"},ICAO:{n:"ICAO",c:"#3b8ef0"},EASA:{n:"EASA",c:"#c9e86a"},EUROCONTROL:{n:"EUROCONTROL",c:"#f2b631"},FSF:{n:"Flight Safety Foundation",c:"#b9a4f5"},AAIB:{n:"AAIB (İngiltere)",c:"#4fd1c5"},BEA:{n:"BEA (Fransa)",c:"#f78fb3"},TSB:{n:"TSB (Kanada)",c:"#ffa94d"},NASA:{n:"NASA",c:"#a0aec0"},NTSB:{n:"NTSB (ABD)",c:"#7dd3fc"}};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const safeUrl=u=>/^https:\/\//.test(u||"")?u:"#";
 const parse=d=>{const [y,m,dd]=d.split("-").map(Number);return new Date(y,m-1,dd||1)};

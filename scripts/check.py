@@ -24,7 +24,7 @@ MAX_NEW = 8  # bir kaynakta bundan fazla "yeni" çıkarsa sayfa yapısı değiş
 ORG_NAMES = {"FAA": "FAA", "ICAO": "ICAO", "EASA": "EASA",
              "EUROCONTROL": "EUROCONTROL", "FSF": "Flight Safety Foundation",
              "AAIB": "AAIB (İngiltere)", "BEA": "BEA (Fransa)", "TSB": "TSB (Kanada)",
-             "NASA": "NASA"}
+             "NASA": "NASA", "NTSB": "NTSB (ABD)"}
 
 # kind="links": sayfadaki <a> bağlantıları, href veya metin desenine uyanlar
 # kind="easa_sib": EASA bülten tablosu, sadece EASA'nın kendi YYYY-NN serisi
@@ -66,6 +66,10 @@ SOURCES = [
     dict(id="asrs-callback", org="NASA", pub="ASRS CALLBACK", kind="links",
          url="https://asrs.arc.nasa.gov/publications/callback.html",
          href=r"/callback/cb_(\d+)\.html$", title_fmt="ASRS CALLBACK No. {0}"),
+    # NTSB rapor listesi SharePoint'te; sayfa JS ile yüklendiği için listenin veri API'si (Atom) okunur
+    dict(id="ntsb-aviation", org="NTSB", pub="NTSB Aviation Investigation Report", kind="ntsb_api",
+         url="https://www.ntsb.gov/investigations/AccidentReports/_api/web/lists/getbytitle('Reports')/items"
+             "?%24filter=startswith(NTSBReportNumber,'AIR')&%24orderby=Report_x0020_Date_x0020_Adopted%20desc&%24top=50"),
 ]
 
 A_TAG_RE = re.compile(r"<a\b([^>]*)>(.*?)</a>", re.S | re.I)
@@ -135,6 +139,23 @@ def scan_easa_sib(src, page):
     return out
 
 
+def scan_ntsb(src, page):
+    out = []
+    for entry in re.findall(r"<entry\b.*?</entry>", page, re.S):
+        f = {k: html.unescape(v) for k, v in re.findall(r"<d:(\w+)[^>]*>([^<]*)</d:\1>", entry)}
+        num = f.get("NTSBReportNumber", "").strip()
+        if not num:
+            continue
+        title = re.sub(r"\s+", " ", f.get("Title", "")).strip()
+        date = f.get("Report_x0020_Date_x0020_Adopted", "")[:10] or None
+        pdf = "https://www.ntsb.gov/investigations/AccidentReports/Reports/" + num.replace("-", "") + ".pdf"
+        out.append({"key": num, "title": f"{title} ({num})", "url": pdf, "date": date})
+    return out
+
+
+SCANNERS = {"links": scan_links, "easa_sib": scan_easa_sib, "ntsb_api": scan_ntsb}
+
+
 def load(name, default):
     try:
         with open(os.path.join(ROOT, name), encoding="utf-8") as f:
@@ -199,7 +220,7 @@ def main():
             try:
                 page = fetch(url)
                 s2 = dict(src, url=url)
-                items += scan_links(s2, page) if src["kind"] == "links" else scan_easa_sib(s2, page)
+                items += SCANNERS[src["kind"]](s2, page)
             except Exception as e:  # noqa: BLE001 - bir kaynak bozulursa diğerleri devam eder
                 errs.append(f"{url}: {type(e).__name__}: {e}"[:300])
         items = list({it["key"]: it for it in items}.values())
@@ -213,7 +234,13 @@ def main():
         keys = [it["key"] for it in items]
         if src["id"] not in seen:  # ilk çalışma: mevcut olanları kaydet, mail atma
             seen[src["id"]] = sorted(set(keys))
-            print(f"{src['id']}: ilk tarama, {len(keys)} kayıt işaretlendi")
+            cutoff = (datetime.date.today() - datetime.timedelta(days=365)).isoformat()
+            back = [it for it in items if it["date"] and it["date"] >= cutoff and norm(it["url"]) not in known_urls]
+            for it in back:  # tarihi belli olanlardan son 12 ay listeye eklenir
+                data.append({"org": src["org"], "pub": src["pub"], "title": it["title"],
+                             "date": it["date"], "url": it["url"], "note": ""})
+                known_urls.add(norm(it["url"]))
+            print(f"{src['id']}: ilk tarama, {len(keys)} kayıt işaretlendi, {len(back)} tanesi listeye eklendi")
             continue
         fresh = [it for it in items if it["key"] not in seen[src["id"]] and norm(it["url"]) not in known_urls]
         seen[src["id"]] = sorted(set(seen[src["id"]]) | set(keys))
