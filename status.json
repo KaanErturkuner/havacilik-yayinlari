@@ -1,5 +1,5 @@
 {
-  "last_check": "2026-12-17T11:25:02+00:00",
+  "last_check": "2026-12-18T10:55:23+00:00",
   "ok": [
     "faa-safety-briefing",
     "easa-sib",
@@ -7,8 +7,13 @@
     "easa-asrr",
     "icao-journal",
     "hindsight",
-    "aerosafety-world"
+    "aerosafety-world",
+    "aaib-reports",
+    "bea-notified",
+    "tsb-aviation",
+    "asrs-callback",
+    "ntsb-aviation"
   ],
   "errors": {},
-  "new": 0
+  "new": 5
 }
