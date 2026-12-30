@@ -1,19 +1,20 @@
 {
-  "last_check": "2026-12-29T13:15:50+00:00",
+  "last_check": "2026-12-30T12:30:47+00:00",
   "ok": [
     "faa-safety-briefing",
     "easa-sib",
     "easa-asr",
     "easa-asrr",
-    "icao-journal",
     "hindsight",
-    "aerosafety-world",
     "aaib-reports",
-    "bea-notified",
     "tsb-aviation",
     "asrs-callback",
     "ntsb-aviation"
   ],
-  "errors": {},
-  "new": 0
+  "errors": {
+    "icao-journal": "https://www.icao.int/publications/icao-journal: HTTPError: HTTP Error 403: Forbidden",
+    "aerosafety-world": "https://flightsafety.org/aerosafety-world/past-issues/: ConnectionResetError: [Errno 104] Connection reset by peer",
+    "bea-notified": "https://bea.aero/en/investigation-reports/notified-events/: URLError: <urlopen error timed out>"
+  },
+  "new": 2
 }
