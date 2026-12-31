@@ -1,10 +1,11 @@
 {
-  "last_check": "2026-12-31T09:49:19+00:00",
+  "last_check": "2026-12-31T12:51:18+00:00",
   "ok": [
     "faa-safety-briefing",
     "easa-sib",
     "easa-asr",
     "easa-asrr",
+    "icao-journal",
     "hindsight",
     "aerosafety-world",
     "aaib-api",
@@ -20,8 +21,6 @@
     "sust-aviation",
     "taic-aviation"
   ],
-  "errors": {
-    "icao-journal": "https://www.icao.int/publications/icao-journal: HTTPError: HTTP Error 403: Forbidden"
-  },
-  "new": 2
+  "errors": {},
+  "new": 0
 }
