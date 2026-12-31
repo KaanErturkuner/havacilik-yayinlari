@@ -233,6 +233,7 @@ function view(m,msg="",good=false){
  !Account.ready?`<h2 id="dlgT">Giriş yap</h2><p>Hesap sistemi henüz kurulmadı. Favori ve okundu işaretlerin şimdilik yalnızca bu tarayıcıda saklanıyor (${n}).</p><form>${close}</form>`:
  m=="me"?`<h2 id="dlgT">Hesabım</h2><p>${esc(Account.email)}<br>Profilinde: ${n}.</p><form>${note}<button class="btn" type="button" data-a="out">Çıkış yap</button>${close}<button class="lnk" type="button" data-a="del">Hesabımı sil</button></form>`:
  m=="del"?`<h2 id="dlgT">Hesabı sil</h2><p>Hesabın ve profilindeki tüm işaretler kalıcı olarak silinir. Onaylamak için parolanı yaz.</p><form>${field("pw","Parola","password","current-password")}${note}<button class="btn">Kalıcı olarak sil</button><button class="btn sec" type="button" data-a="me">Vazgeç</button></form>`:
+ m=="new"?`<h2 id="dlgT">Yeni parola</h2><p>${esc(Account.email)} için yeni parolanı yaz.</p><form>${field("pw","Yeni parola","password","new-password",'minlength="6"')}${note}<button class="btn">Kaydet</button></form>`:
  m=="reset"?`<h2 id="dlgT">Parolanı sıfırla</h2><p>E-postana bir sıfırlama bağlantısı göndereceğiz.</p><form>${field("em","E-posta","email","username")}${note}<button class="btn">Bağlantı gönder</button><button class="lnk" type="button" data-a="in">Girişe dön</button></form>`:
  `<h2 id="dlgT">${m=="up"?"Hesap aç":"Giriş yap"}</h2><p>Favorilerin ve okudukların profilinde saklanır, her cihazda görünür. Bu tarayıcıdaki işaretler de eklenir.</p><form>${field("em","E-posta","email","username")}${field("pw","Parola","password",m=="up"?"new-password":"current-password",m=="up"?'minlength="6"':"")}${note}<button class="btn">${m=="up"?"Hesap aç":"Giriş yap"}</button><button class="lnk" type="button" data-a="${m=="up"?"in":"up"}">${m=="up"?"Zaten hesabım var":"Hesabım yok, yeni aç"}</button>${m=="in"?'<button class="lnk" type="button" data-a="reset">Parolamı unuttum</button>':""}${close}</form>`;
  const em=document.getElementById("em");if(em&&e0)em.value=e0;
@@ -244,10 +245,12 @@ dlg.addEventListener("submit",async e=>{
  try{
   if(m=="reset"){await Account.reset(v("em").trim());view("in","Bu adrese kayıtlı bir hesap varsa sıfırlama bağlantısı gönderildi.",true)}
   else if(m=="del"){await Account.remove(v("pw"));dlg.close()}
-  else{await Account[m=="up"?"signUp":"signIn"](v("em").trim(),v("pw"));dlg.close()}
- }catch(x){if(Account.email&&m!="del")view("me","Giriş yapıldı ama profil eşitlenemedi: "+x.message);else msg.textContent=x.message}finally{b.disabled=false}
+  else if(m=="new"){await Account.newPassword(v("pw"));view("me","Parolan değiştirildi.",true)}
+  else if(await Account[m=="up"?"signUp":"signIn"](v("em").trim(),v("pw"))===false)view("in","E-postana bir doğrulama bağlantısı gönderdik. Onayladıktan sonra giriş yapabilirsin.",true);
+  else dlg.close();
+ }catch(x){if(Account.email&&(m=="in"||m=="up"))view("me","Giriş yapıldı ama profil eşitlenemedi: "+x.message);else msg.textContent=x.message}finally{b.disabled=false}
 });
-Account.onChange(label);Account.init();
+Account.onChange(label);Account.init().then(v=>{if(v){view(v.view,v.msg);dlg.showModal()}});
 }
 </script>
 </body>

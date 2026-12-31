@@ -394,7 +394,21 @@ def send_mail(items):
             print("Mail gönderildi:", msg["Subject"])
 
 
+def keep_awake():
+    """Ücretsiz Supabase projesi kullanılmayınca duraklar; günde bir boş sorgu uyanık tutar."""
+    cfg = load("config.json", {})
+    if not (cfg.get("supabaseUrl") and cfg.get("supabaseKey")):
+        return
+    try:
+        req = Request(cfg["supabaseUrl"].rstrip("/") + "/rest/v1/marks?select=kind&limit=1", headers={"apikey": cfg["supabaseKey"]})
+        with urlopen(req, timeout=30) as r:
+            print("Supabase:", r.status)
+    except Exception as e:  # noqa: BLE001 - hesap sistemi taramayı durdurmasın
+        print("::warning::Supabase yanıt vermedi (proje duraklamış olabilir):", e)
+
+
 def main():
+    keep_awake()
     data = load("data.json", [])
     seen = load("seen.json", {})
     by_url = {norm(p["url"]): p for p in data}

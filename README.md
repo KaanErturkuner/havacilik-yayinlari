@@ -5,8 +5,8 @@ FAA, ICAO, EASA, EUROCONTROL, Flight Safety Foundation, AAIB, BEA, TSB, NASA ASR
 ## Dosyalar
 - `index.html`: site (GitHub Pages)
 - `account.js`: kullanıcı girişi, favori ve okundu kaydı
-- `config.json`: Firebase ayarı (`apiKey`, `projectId`); boşsa işaretler yalnızca tarayıcıda saklanır
-- `firestore.rules`: profil erişim kuralları (herkes yalnızca kendi profilini görür)
+- `config.json`: Supabase ayarı (`supabaseUrl`, `supabaseKey`); boşsa işaretler yalnızca tarayıcıda saklanır
+- `supabase.sql`: profil tablosu ve erişim kuralları (herkes yalnızca kendi profilini görür)
 - `data.json`: yayın listesi. Alanlar: `org`, `pub`, `title`, `date` (YYYY-AA-GG), `url`, `note`, `type` (kaza, bildirim, bulten, dergi, yillik), `sum` (Türkçe özet), `desc` (kurumun açıklaması), `event` (olay tarihi), `ac` (uçak tipi), `topics` (konu)
 - `scripts/check.py`: günlük tarama ve mail
 - `scripts/enrich.py`: tür, etiket ve Türkçe özet
@@ -21,14 +21,14 @@ FAA, ICAO, EASA, EUROCONTROL, Flight Safety Foundation, AAIB, BEA, TSB, NASA ASR
    - `MAIL_TO`: mailin gideceği adres
 4. **İlk çalıştırma:** Actions > Günlük kontrol > Run workflow. İlk tarama mevcut sayıları işaretler, mail atmaz. Sonraki her yeni sayıda mail gelir.
 
-## Kullanıcı girişi (Firebase, ücretsiz)
-1. https://console.firebase.google.com adresinde proje oluştur (Analytics gerekmez).
-2. Authentication > Get started > Sign-in method > Email/Password seçeneğini aç.
-3. Firestore Database > Create database (production mode). Rules sekmesine `firestore.rules` içeriğini yapıştır, Publish.
-4. Project settings > General > Your apps > Web (`</>`) ile uygulama ekle. Verilen `apiKey` ve `projectId` değerlerini `config.json` dosyasına yaz.
-5. Authentication > Settings > Authorized domains listesine `kullaniciadi.github.io` ekle.
+## Kullanıcı girişi (Supabase, ücretsiz)
+1. https://supabase.com/dashboard adresinde proje oluştur.
+2. SQL Editor'a `supabase.sql` içeriğini yapıştır, Run.
+3. Authentication > Sign In / Providers > Email: "Confirm email" seçeneğini kapat. Böylece hesap, e-posta doğrulaması olmadan hemen açılır.
+4. Project URL ve publishable (anon) key değerlerini `config.json` dosyasına yaz. Bu ikisi gizli değildir; veriyi koruyan `supabase.sql` içindeki erişim kurallarıdır. `service_role` / secret anahtarını asla yazma.
+5. (İsteğe bağlı) "Parolamı unuttum" için: Authentication > URL Configuration altında Site URL ve Redirect URLs alanlarına sitenin tam adresini, Authentication > Emails > SMTP Settings altında kendi SMTP bilgilerini yaz (Gmail: `smtp.gmail.com`, port 465, uygulama şifresi). Hazır e-posta gönderimi çok sınırlıdır.
 
-Firebase web `apiKey` değeri gizli değildir, sitede görünmesi normaldir; veriyi koruyan `firestore.rules` dosyasıdır.
+Ücretsiz proje kullanılmayınca duraklatıldığı için günlük tarama veritabanına küçük bir istek atar.
 
 ## Türkçe özetler (isteğe bağlı)
 BEA, UEİM, SUST ve çoğu TSB kaydının özeti kalıptan üretilir. Diğer yeni kayıtların özetlenmesi için `ANTHROPIC_API_KEY` secret'ını ekle; ücretlidir ve en fazla 25 kayıt/gün işlenir. Anahtar yoksa kurumun kendi açıklaması gösterilir.
