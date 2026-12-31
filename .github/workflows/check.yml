@@ -15,14 +15,22 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
+    env:
+      OZET: ${{ secrets.ANTHROPIC_API_KEY != '' }}
     steps:
       - uses: actions/checkout@v4
+
+      - name: Türkçe özet için kütüphane (yalnızca anahtar tanımlıysa)
+        if: env.OZET == 'true'
+        continue-on-error: true
+        run: pip install --quiet anthropic
 
       - name: Kaynakları tara, yeni sayıları ekle, mail at
         env:
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           MAIL_TO: ${{ secrets.MAIL_TO }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           SITE_URL: ${{ vars.SITE_URL }}
         run: python3 scripts/check.py
 

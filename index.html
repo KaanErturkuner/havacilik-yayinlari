@@ -21,27 +21,54 @@ header h1{font-size:clamp(32px,5vw,50px)}
 .figs{display:flex;flex-wrap:wrap;gap:12px 36px;margin:24px 0 0;padding-top:16px;border-top:1px solid #ffffff33}
 .figs b{display:block;font:700 34px/1 "Inter Tight",sans-serif}
 .figs span{font-size:14px;color:#cfe6dd}
-.strip{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:6px;margin-top:28px;align-items:end;height:190px}
-.mo{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;height:100%;overflow:hidden}
-.mo i{width:min(22px,90%);height:14px;border-radius:4px;display:block}
+.top{display:flex;gap:16px;justify-content:space-between;align-items:flex-start}
+.acc{font:600 15px Inter;color:#fff;background:#ffffff1f;border:1px solid #ffffff55;border-radius:999px;min-height:44px;padding:0 18px;cursor:pointer;flex:none;max-width:46vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.strip{position:relative;display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:6px;margin-top:28px;height:210px}
+.mo{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;border-radius:8px;outline-offset:-2px}
+.mo:hover,.mo:focus-visible{background:#ffffff14}
+.mo .st-b{width:min(28px,80%);display:flex;flex-direction:column;gap:2px;border-radius:4px 4px 0 0;overflow:hidden}
+.mo i{display:block;background:var(--c)}
 .mo small{font-size:12px;color:#cfe6dd;margin-top:6px;white-space:nowrap}
-.mo em{font-style:normal;font:600 13px Inter;color:#fff}
+.mo em{font-style:normal;font:600 13px Inter;color:#fff;margin-bottom:4px}
+.tip{position:absolute;bottom:34px;z-index:2;background:#fff;color:#10201c;border-radius:8px;padding:10px 12px;font-size:13px;line-height:1.6;box-shadow:0 6px 24px #0005;pointer-events:none;white-space:nowrap}
+.tip[hidden]{display:none}.tip b{font-variant-numeric:tabular-nums}.tip div::before{content:"";display:inline-block;width:12px;height:3px;background:var(--c);margin-right:7px;vertical-align:middle}
+.tbl{margin-top:12px;font-size:14px;color:#e6f5c8}.tbl summary{cursor:pointer;min-height:32px}.tbl div{overflow-x:auto}
+.tbl table{border-collapse:collapse;color:#fff}.tbl th,.tbl td{padding:4px 12px 4px 0;text-align:right;font-variant-numeric:tabular-nums;font-weight:400;white-space:nowrap}.tbl th:first-child{text-align:left}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:14px;font-size:14px;color:#e6f5c8}
 .legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:var(--c)}
-main{padding:28px 0 56px}
+main.wrap{padding:28px 20px 56px}
 .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:18px}
 .chip{font:500 15px Inter;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:0 16px;min-height:44px;cursor:pointer}
 .chip[aria-pressed=true]{background:var(--g);color:#fff;border-color:var(--g)}
-.chip:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
-input{font:16px Inter;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);flex:1 1 220px}
+.chip:focus-visible,input:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+input,select{font:16px Inter;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);flex:1 1 220px}
+select{flex:0 1 190px}
+.bar .chip small{opacity:.75}
 h2{font-size:clamp(24px,3vw,32px);margin:36px 0 14px}
 .list{border-top:2px solid var(--ink)}
-.row{display:grid;grid-template-columns:110px 130px minmax(0,1fr) auto;gap:6px 16px;padding:14px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.row{display:grid;grid-template-columns:104px 130px minmax(0,1fr) auto;gap:6px 16px;padding:14px 0;border-bottom:1px solid var(--line);align-items:start}
 .row time{font-variant-numeric:tabular-nums;color:var(--mute);font-size:15px}
 .org{font:600 13px Inter;display:inline-flex;align-items:center;gap:6px}
 .org::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--c)}
 .t b{font-weight:600}.t div{color:var(--mute);font-size:14px}
 .new{background:var(--coral);color:#fff;font:600 12px Inter;border-radius:4px;padding:1px 6px;margin-left:6px}
+.row.read .t b{font-weight:400;color:var(--mute)}
+.t .sum{color:var(--ink);font-size:15px;margin:2px 0}.row.read .t .sum{color:var(--mute)}
+.tag{font:500 13px Inter;border:1px solid var(--line);background:none;color:var(--mute);border-radius:6px;padding:3px 8px;margin:5px 5px 0 0;cursor:pointer}.tag:hover{border-color:var(--ink);color:var(--ink)}
+.act{display:flex;gap:6px}
+.ib{width:44px;height:44px;border:1px solid var(--line);border-radius:8px;background:none;color:var(--mute);cursor:pointer;display:grid;place-items:center;padding:0}
+.ib svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.ib:hover{color:var(--ink);border-color:var(--ink)}
+.fav[aria-pressed=true]{color:light-dark(#b06a00,#f2b631)}.fav[aria-pressed=true] svg{fill:currentColor}
+.rd[aria-pressed=true]{color:light-dark(#00705f,#7fd8b4);border-color:currentColor}
+dialog{border:0;border-radius:16px;padding:24px;width:min(420px,calc(100vw - 32px));background:var(--bg);color:var(--ink);box-shadow:0 20px 60px #0006}
+dialog::backdrop{background:#04120fb3}
+dialog h2{margin:0 0 6px;font-size:26px}dialog p{margin:0 0 14px;color:var(--mute);font-size:15px}
+dialog form{display:grid;gap:12px}dialog label{display:grid;gap:4px;font:600 14px Inter}dialog input{width:100%;font-weight:400}
+.btn{font:600 16px Inter;min-height:46px;border-radius:10px;border:1px solid var(--g);background:var(--g);color:#fff;cursor:pointer;padding:0 16px}
+.btn.sec{background:none;color:var(--ink);border-color:var(--line)}.btn:disabled{opacity:.6}
+.lnk{font:500 15px Inter;background:none;border:0;color:var(--ink);text-decoration:underline;cursor:pointer;min-height:40px;padding:0;text-align:left}
+dialog .msg{margin:0;color:light-dark(#8a2a17,#ffb4a6)}dialog .msg.good{color:light-dark(#00705f,#7fd8b4)}dialog .msg:empty{display:none}
 .open{font-weight:600;text-decoration:none;border:1px solid var(--line);border-radius:8px;padding:8px 14px;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}
 .open:hover{border-color:var(--g)}
 .empty{padding:24px 0;color:var(--mute)}
@@ -53,46 +80,60 @@ h2{font-size:clamp(24px,3vw,32px);margin:36px 0 14px}
 .card p{margin:0;font-size:14px;color:var(--mute)}
 .card a{font-weight:600;font-size:15px;margin-top:auto}
 footer{font-size:13px;color:var(--mute);padding:24px 0 40px;border-top:1px solid var(--line)}
-@media(max-width:700px){.row{grid-template-columns:minmax(0,1fr) auto}.row time{grid-column:1}.row .org{grid-column:2;justify-self:end}.row .t{grid-column:1/-1}.row .open{grid-column:1/-1;justify-self:start}.strip{height:150px;gap:3px}.mo small{font-size:11px}}
+@media(max-width:700px){.row{grid-template-columns:minmax(0,1fr) auto}.row time{grid-column:1}.row .org{grid-column:2;justify-self:end}.row .t,.row .act{grid-column:1/-1}.strip{height:170px;gap:3px}.mo small{font-size:11px}#chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:-20px;padding:4px 20px}#chips .chip{flex:none}select{flex:1 1 40%}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
-<h1>Havacılık yayınları takibi</h1>
-<p class="lead" id="lead">FAA, ICAO, EASA, EUROCONTROL, Flight Safety Foundation, AAIB, BEA, TSB, NASA ASRS ve NTSB yayınları, son 12 ay.</p>
+<div class="top"><h1>Havacılık yayınları takibi</h1><button class="acc" id="acc" type="button">Giriş yap</button></div>
+<p class="lead" id="lead">Havacılık otoritelerinin ve kaza inceleme kurumlarının dergi, rapor ve bültenleri, son 12 ay.</p>
 <div class="figs" id="figs"></div>
-<div class="strip" id="strip" aria-label="Aylara göre yayın sayısı"></div>
+<div class="strip" id="strip" role="group" aria-label="Aylara ve türe göre kayıt sayısı"></div>
 <div class="legend" id="legend"></div>
+<details class="tbl"><summary>Tablo olarak göster</summary><div id="tbl"></div></details>
 </div></header>
 <main class="wrap">
+<div class="bar" id="types" role="group" aria-label="Türe göre süz"></div>
 <div class="bar" id="chips" role="group" aria-label="Kuruma göre süz"></div>
-<div class="bar"><input id="q" type="search" placeholder="Başlıkta ara (ör. icing, weather, GNSS)" aria-label="Ara"></div>
+<div class="bar"><input id="q" type="search" placeholder="Başlık ve özette ara (ör. GNSS, buzlanma, TC-KTM)" aria-label="Ara"><select id="ac" aria-label="Uçak tipi"></select><select id="topic" aria-label="Konu"></select><button class="chip" id="onlyFav" aria-pressed="false">Favoriler</button><button class="chip" id="onlyNew" aria-pressed="false">Okunmamış</button></div>
 <div class="list" id="list"></div>
 <h2>Kaynaklar ve durumları</h2>
 <div class="src" id="src"></div>
 </main>
-<footer><div class="wrap" id="foot">Liste her gün otomatik kontrol edilir. Tarihler kurumların kendi sayfalarından alındı; otomatik eklenen bazı kayıtlarda tarih, yayının bulunduğu gündür. FAA tarihleri sayının sayfasının yayın/güncelleme tarihidir. EASA listesinde yalnızca EASA'nın kendi SIB serisi var; başka otoritelerden aktarılan bültenler (FAA SAIB, BEA, CASA vb.) dahil değil.</div></footer>
+<footer><div class="wrap" id="foot">Liste her gün otomatik kontrol edilir. Tarihler kurumların kendi sayfalarından alındı; otomatik eklenen bazı kayıtlarda tarih, yayının bulunduğu gündür. FAA tarihleri sayının sayfasının yayın/güncelleme tarihidir. EASA listesinde yalnızca EASA'nın kendi SIB serisi var; başka otoritelerden aktarılan bültenler (FAA SAIB, BEA, CASA vb.) dahil değil. BEA ve süren soruşturma kayıtlarında tarih olay tarihidir. Türkçe özetler bilgilendirme içindir; esas olan kurumun özgün metnidir.</div></footer>
+<dialog id="dlg" aria-labelledby="dlgT"></dialog>
+<script src="account.js"></script>
 <script>
 {
 /* Veri data.json dosyasından, son kontrol bilgisi status.json dosyasından gelir. */
 
 /* KAYNAKLAR: her yayının durumu ve yeni sayıların kontrol edileceği resmi sayfa */
 const SOURCES = [
-{org:"FAA",pub:"FAA Safety Briefing",freq:"Üç ayda bir (2026 yazından beri)",on:true,last:"Fall 2026",check:"https://faa.gov/newsroom/safety-briefing/archived-faa-safety-briefing-magazine-issues"},
-{org:"EASA",pub:"Safety Information Bulletin",freq:"Düzensiz, ayda birkaç tane",on:true,last:"SIB 2026-04R1",check:"https://ad.easa.europa.eu/sib-docs/page-1"},
-{org:"EASA",pub:"Annual Safety Review",freq:"Yılda bir",on:true,last:"ASR 2026",check:"https://www.easa.europa.eu/en/document-library/general-publications/annual-safety-review"},
-{org:"EASA",pub:"Annual Safety Recommendations Review",freq:"Yılda bir",on:true,last:"2026",check:"https://www.easa.europa.eu/en/document-library/general-publications/annual-safety-recommendations-review"},
-{org:"ICAO",pub:"ICAO Journal",freq:"Eskiden yılda birkaç sayı",on:false,last:"Son 12 ayda sayı yok; listedeki en yeni sayılar birkaç yıl öncesine ait",check:"https://www.icao.int/publications/icao-journal"},
-{org:"EUROCONTROL",pub:"HindSight",freq:"Eskiden yılda 1–2 sayı",on:false,last:"HindSight 36, Aralık 2024 (People in Control)",check:"https://skybrary.aero/articles/hindsight-eurocontrol"},
-{org:"FSF",pub:"AeroSafety World",freq:"Yayını durdu",on:false,last:"Nisan 2020 (arşiv burada bitiyor)",check:"https://flightsafety.org/media/"},
-{org:"AAIB",pub:"AAIB Investigation Report",freq:"Düzensiz",on:true,last:"—",check:"https://www.gov.uk/aaib-reports"},
-{org:"BEA",pub:"BEA Notified Event",freq:"Düzensiz, bildirilen olaylar",on:true,last:"—",check:"https://bea.aero/en/investigation-reports/notified-events/"},
-{org:"TSB",pub:"TSB Investigation Report",freq:"Düzensiz",on:true,last:"—",check:"https://www.tsb.gc.ca/eng/rapports-reports/aviation/index.html"},
-{org:"NASA",pub:"ASRS CALLBACK",freq:"Aylık",on:true,last:"—",check:"https://asrs.arc.nasa.gov/publications/callback.html"},
-{org:"NTSB",pub:"NTSB Aviation Investigation Report",freq:"Yılda birkaç rapor",on:true,last:"—",check:"https://www.ntsb.gov/investigations/AccidentReports/Pages/aviation_reports.aspx"}
+{org:"FAA",pub:"FAA Safety Briefing",id:"faa-safety-briefing",freq:"Üç ayda bir (2026 yazından beri)",on:true,last:"Fall 2026",check:"https://faa.gov/newsroom/safety-briefing/archived-faa-safety-briefing-magazine-issues"},
+{org:"EASA",pub:"Safety Information Bulletin",id:"easa-sib",freq:"Düzensiz, ayda birkaç tane",on:true,last:"SIB 2026-04R1",check:"https://ad.easa.europa.eu/sib-docs/page-1"},
+{org:"EASA",pub:"Annual Safety Review",id:"easa-asr",freq:"Yılda bir",on:true,last:"ASR 2026",check:"https://www.easa.europa.eu/en/document-library/general-publications/annual-safety-review"},
+{org:"EASA",pub:"Annual Safety Recommendations Review",id:"easa-asrr",freq:"Yılda bir",on:true,last:"2026",check:"https://www.easa.europa.eu/en/document-library/general-publications/annual-safety-recommendations-review"},
+{org:"ICAO",pub:"ICAO Journal",id:"icao-journal",freq:"Eskiden yılda birkaç sayı",on:false,last:"Son 12 ayda sayı yok; listedeki en yeni sayılar birkaç yıl öncesine ait",check:"https://www.icao.int/publications/icao-journal"},
+{org:"EUROCONTROL",pub:"HindSight",id:"hindsight",freq:"Eskiden yılda 1–2 sayı",on:false,last:"HindSight 36, Aralık 2024 (People in Control)",check:"https://skybrary.aero/articles/hindsight-eurocontrol"},
+{org:"FSF",pub:"AeroSafety World",id:"aerosafety-world",freq:"Yayını durdu",on:false,last:"Nisan 2020 (arşiv burada bitiyor)",check:"https://flightsafety.org/media/"},
+{org:"AAIB",pub:"AAIB Investigation Report",id:"aaib-api",freq:"Düzensiz",on:true,last:"—",check:"https://www.gov.uk/aaib-reports"},
+{org:"BEA",pub:"BEA Notified Event",id:"bea-notified",freq:"Düzensiz, bildirilen olaylar",on:true,last:"—",check:"https://bea.aero/en/investigation-reports/notified-events/"},
+{org:"TSB",pub:"TSB Investigation Report",id:"tsb-table",freq:"Düzensiz",on:true,last:"—",check:"https://www.tsb.gc.ca/eng/rapports-reports/aviation/index.html"},
+{org:"NASA",pub:"ASRS CALLBACK",id:"asrs-callback",freq:"Aylık",on:true,last:"—",check:"https://asrs.arc.nasa.gov/publications/callback.html"},
+{org:"NTSB",pub:"NTSB Aviation Investigation Report",id:"ntsb-aviation",freq:"Yılda birkaç rapor",on:true,last:"—",check:"https://www.ntsb.gov/investigations/AccidentReports/Pages/aviation_reports.aspx"},
+{org:"UEIM",pub:"UEİM Hava Aracı Raporu",id:"ueim-hava",freq:"Yılda birkaç rapor",on:true,last:"—",check:"https://ulasimemniyeti.uab.gov.tr/ana-menu/hava-araci/"},
+{org:"SHGM",pub:"SHGM Emniyet Bülteni",id:"shgm-bulten",freq:"Düzensiz",on:true,last:"—",check:"https://mevzuat.shgm.gov.tr/index.php/emniyet-bulteni-2/"},
+{org:"FAA",pub:"SAFO",id:"faa-safo",freq:"Yılda birkaç uyarı",on:true,last:"—",check:"https://www.faa.gov/other_visit/aviation_industry/airline_operators/airline_safety/safo/all_safos"},
+{org:"CHIRP",pub:"CHIRP FEEDBACK",id:"chirp-feedback",freq:"Ayda yaklaşık bir",on:true,last:"—",check:"https://chirp.co.uk/aviation/"},
+{org:"IATA",pub:"IATA Safety Report",id:"iata-safety-report",freq:"Yılda bir",on:true,last:"—",check:"https://www.iata.org/en/publications/safety-report/"},
+{org:"SUST",pub:"SUST Investigation Report",id:"sust-aviation",freq:"Düzensiz",on:true,last:"—",check:"https://www.sust-stsb.admin.ch/en/reports/recently-published-reports-aviation"},
+{org:"TAIC",pub:"TAIC Inquiry",id:"taic-aviation",freq:"Düzensiz",on:true,last:"—",check:"https://www.taic.org.nz/inquiries-recommendations?sort_by=latest"},
+{org:"Airbus",pub:"Safety First",man:true,freq:"Site otomatik okumaya kapalı; elle bakılmalı",check:"https://safetyfirst.airbus.com/"},
+{org:"JTSB (Japonya)",pub:"JTSB kaza raporları",man:true,freq:"Site otomatik taramaya yanıt vermiyor; elle bakılmalı",check:"https://jtsb.mlit.go.jp/airrep.html"}
 ];
+const TYPES={kaza:{n:"Kaza raporu",c:"#e8604c"},bildirim:{n:"Olay bildirimi",c:"#4a8fe0"},bulten:{n:"Bülten",c:"#c98500"},dergi:{n:"Dergi",c:"#9085e9"},yillik:{n:"Yıllık rapor",c:"#199e70"}};
 
-const ORGS={FAA:{n:"FAA",c:"#ff6f59"},ICAO:{n:"ICAO",c:"#3b8ef0"},EASA:{n:"EASA",c:"#c9e86a"},EUROCONTROL:{n:"EUROCONTROL",c:"#f2b631"},FSF:{n:"Flight Safety Foundation",c:"#b9a4f5"},AAIB:{n:"AAIB (İngiltere)",c:"#4fd1c5"},BEA:{n:"BEA (Fransa)",c:"#f78fb3"},TSB:{n:"TSB (Kanada)",c:"#ffa94d"},NASA:{n:"NASA",c:"#a0aec0"},NTSB:{n:"NTSB (ABD)",c:"#7dd3fc"}};
+const ORGS={FAA:{n:"FAA",c:"#ff6f59"},ICAO:{n:"ICAO",c:"#3b8ef0"},EASA:{n:"EASA",c:"#c9e86a"},EUROCONTROL:{n:"EUROCONTROL",c:"#f2b631"},FSF:{n:"Flight Safety Foundation",c:"#b9a4f5"},AAIB:{n:"AAIB (İngiltere)",c:"#4fd1c5"},BEA:{n:"BEA (Fransa)",c:"#f78fb3"},TSB:{n:"TSB (Kanada)",c:"#ffa94d"},NASA:{n:"NASA",c:"#a0aec0"},NTSB:{n:"NTSB (ABD)",c:"#7dd3fc"},UEIM:{n:"UEİM (Türkiye)",c:"#e30a17"},SHGM:{n:"SHGM (Türkiye)",c:"#b45309"},CHIRP:{n:"CHIRP (İngiltere)",c:"#0f9d76"},IATA:{n:"IATA",c:"#1d4ed8"},SUST:{n:"SUST (İsviçre)",c:"#be185d"},TAIC:{n:"TAIC (Yeni Zelanda)",c:"#7c3aed"}};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const safeUrl=u=>/^https:\/\//.test(u||"")?u:"#";
 const parse=d=>{const [y,m,dd]=d.split("-").map(Number);return new Date(y,m-1,dd||1)};
@@ -107,34 +148,106 @@ const col=o=>(ORGS[o]||{c:"#999"}).c;
 
 const L=recent[0];
 document.getElementById("figs").innerHTML=[
- [recent.length,"yayın, son 12 ay"],
- [SOURCES.filter(s=>s.on).length+" / "+SOURCES.length,"kaynak hâlâ yayın yapıyor"],
+ [recent.length,"kayıt, son 12 ay"],
+ [SOURCES.filter(s=>s.on).length,"yayın düzenli izleniyor"],
  [L?fmt(L.date):"–","en son: "+(L?esc(L.org+" · "+L.pub):"")]
 ].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join("");
 
 const months=[];for(let i=0;i<13;i++)months.push(new Date(start.getFullYear(),start.getMonth()+i,1));
-document.getElementById("strip").innerHTML=months.map(m=>{
- const it=recent.filter(p=>{const d=parse(p.date);return d.getFullYear()==m.getFullYear()&&d.getMonth()==m.getMonth()});
- return `<div class="mo" title="${it.length} yayın">${it.length?`<em>${it.length}</em>`:""}${it.slice(0,8).map(p=>`<i style="background:${col(p.org)}"></i>`).join("")}<small>${m.toLocaleDateString("tr-TR",{month:"short"})}${m.getMonth()==0||m==months[0]?" "+String(m.getFullYear()).slice(2):""}</small></div>`}).join("");
-document.getElementById("legend").innerHTML=Object.values(ORGS).map(o=>`<span style="--c:${o.c}">${o.n}</span>`).join("");
+const $=id=>document.getElementById(id);
+const LS={get(k,d){try{return localStorage.getItem(k)||d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const key=p=>p.url.replace(/#.*$/,"").replace(/\/$/,"");
+const has=(f,p)=>Account.has(f,key(p));
+let sel=LS.get("hy-org","ALL"),typ=LS.get("hy-type","ALL");
+if(!ORGS[sel])sel="ALL";if(!TYPES[typ])typ="ALL";
+const q=$("q"),ac=$("ac"),topic=$("topic"),flags={onlyFav:false,onlyNew:false};
+const low=s=>s.toLocaleLowerCase("tr").replace(/i̇/g,"i").replace(/ı/g,"i");
+data.forEach(p=>p._t=low([p.title,p.pub,p.note,p.sum,p.desc,...(p.ac||[]),...(p.topics||[])].filter(Boolean).join(" ")));
+const opts=(el,f,all)=>{const n={};data.forEach(p=>(p[f]||[]).forEach(x=>n[x]=(n[x]||0)+1));el.innerHTML=`<option value="">${all}</option>`+Object.keys(n).sort((a,b)=>a.localeCompare(b,"tr")).map(x=>`<option value="${esc(x)}">${esc(x)} (${n[x]})</option>`).join("")};
+opts(ac,"ac","Tüm uçak tipleri");opts(topic,"topics","Tüm konular");
+/* skip: kendi sayısını hesaplayan süzgeç dışarıda kalır */
+const pass=(p,skip)=>{const t=low(q.value.trim());return(skip=="org"||sel=="ALL"||p.org==sel)&&(skip=="type"||typ=="ALL"||p.type==typ)&&(!ac.value||(p.ac||[]).includes(ac.value))&&(!topic.value||(p.topics||[]).includes(topic.value))&&(!flags.onlyFav||has("favs",p))&&(!flags.onlyNew||!has("read",p))&&(!t||p._t.includes(t))};
 
-let sel="ALL";try{sel=localStorage.getItem("hy-org")||"ALL"}catch(e){}
-const chips=document.getElementById("chips"),q=document.getElementById("q");
-function drawChips(){chips.innerHTML=[["ALL","Tümü"],...Object.entries(ORGS).map(([k,o])=>[k,o.n])].map(([k,n])=>`<button class="chip" data-k="${k}" aria-pressed="${sel==k}">${n} <small>(${k=="ALL"?data.length:data.filter(p=>p.org==k).length})</small></button>`).join("")}
-function drawList(){
- const t=q.value.trim().toLowerCase();
- const rows=data.filter(p=>(sel=="ALL"||p.org==sel)&&(!t||(p.title+" "+p.pub+" "+p.note).toLowerCase().includes(t)));
- document.getElementById("list").innerHTML=rows.length?rows.map(p=>`<div class="row"><time datetime="${esc(p.date)}">${esc(fmt(p.date))}</time><span class="org" style="--c:${col(p.org)}">${esc((ORGS[p.org]||{n:p.org}).n)}</span><div class="t"><b>${esc(p.title)}</b>${isNew(p)?'<span class="new">Yeni</span>':""}<div>${esc(p.pub)}${p.note?" · "+esc(p.note):""}</div></div><a class="open" href="${esc(safeUrl(p.url))}" target="_blank" rel="noopener">Aç</a></div>`).join(""):`<div class="empty">${sel=="ALL"?"Aramaya uyan yayın yok.":esc((ORGS[sel]||{}).n)+" için son 12 ayda yayın yok. Durumu aşağıda."}</div>`;
+const strip=$("strip"),mName=m=>m.toLocaleDateString("tr-TR",{month:"long",year:"numeric"});
+let cols=[];
+function drawChart(){
+ const T=Object.entries(TYPES),rows=recent.filter(p=>pass(p));
+ cols=months.map(m=>{const it=rows.filter(p=>{const d=parse(p.date);return d.getFullYear()==m.getFullYear()&&d.getMonth()==m.getMonth()});return{m,n:it.length,by:T.map(([k,t])=>[t,it.filter(p=>p.type==k).length])}});
+ const max=Math.max(1,...cols.map(c=>c.n)),h=(innerWidth<=700?170:210)-60;
+ strip.innerHTML=cols.map((c,i)=>`<div class="mo" tabindex="0" role="img" data-i="${i}" aria-label="${mName(c.m)}: ${c.n} kayıt${c.by.filter(b=>b[1]).map(b=>", "+b[1]+" "+b[0].n).join("")}">${c.n?`<em>${c.n}</em>`:""}<div class="st-b">${c.by.slice().reverse().filter(b=>b[1]).map(b=>`<i style="--c:${b[0].c};height:${Math.max(2,b[1]/max*h).toFixed(1)}px"></i>`).join("")}</div><small>${c.m.toLocaleDateString("tr-TR",{month:"short"})}${c.m.getMonth()==0||!i?" "+String(c.m.getFullYear()).slice(2):""}</small></div>`).join("")+'<div class="tip" hidden></div>';
+ $("tbl").innerHTML=`<table><tr><th>Ay</th>${T.map(([,t])=>`<th>${t.n}</th>`).join("")}<th>Toplam</th></tr>${cols.map(c=>`<tr><th>${mName(c.m)}</th>${c.by.map(b=>`<td>${b[1]}</td>`).join("")}<td>${c.n}</td></tr>`).join("")}</table>`;
 }
-chips.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;sel=b.dataset.k;try{localStorage.setItem("hy-org",sel)}catch(e){}drawChips();drawList()});
-q.addEventListener("input",drawList);
-document.getElementById("src").innerHTML=SOURCES.map(s=>`<div class="card"><span class="org" style="--c:${col(s.org)}">${esc((ORGS[s.org]||{n:s.org}).n)}</span><h3>${esc(s.pub)}</h3><span class="st ${s.on?"on":"off"}">${s.on?"Yayında":"Son 12 ayda sayı yok"}</span><p>${esc(s.freq)}</p><p>Son sayı: ${esc((data.find(p=>p.pub==s.pub)||{}).title||s.last)}</p><a href="${esc(safeUrl(s.check))}" target="_blank" rel="noopener">Resmi sayfa</a></div>`).join("");
-drawChips();drawList();
+function tip(e){
+ const el=e.target.closest&&e.target.closest(".mo"),t=strip.querySelector(".tip");if(!t)return;
+ if(!el){t.hidden=true;return}
+ const c=cols[el.dataset.i];t.innerHTML=`<strong>${mName(c.m)}</strong>`+(c.n?c.by.filter(b=>b[1]).map(b=>`<div style="--c:${b[0].c}"><b>${b[1]}</b> ${b[0].n}</div>`).join(""):"<br>Kayıt yok");
+ t.hidden=false;t.style.left=Math.max(0,Math.min(strip.clientWidth-t.offsetWidth,el.offsetLeft+el.offsetWidth/2-t.offsetWidth/2))+"px";
+}
+["pointerover","focusin"].forEach(e=>strip.addEventListener(e,tip));["pointerleave","focusout"].forEach(e=>strip.addEventListener(e,()=>{const t=strip.querySelector(".tip");if(t)t.hidden=true}));
+$("legend").innerHTML=Object.values(TYPES).map(o=>`<span style="--c:${o.c}">${o.n}</span>`).join("");
+
+const chip=(k,n,on,c)=>`<button class="chip" data-k="${k}" aria-pressed="${on}">${n} <small>(${c})</small></button>`;
+function drawChips(){
+ const A=data.filter(p=>pass(p,"type")),B=data.filter(p=>pass(p,"org"));
+ $("types").innerHTML=[["ALL",{n:"Tüm türler"}],...Object.entries(TYPES)].map(([k,o])=>chip(k,o.n,typ==k,k=="ALL"?A.length:A.filter(p=>p.type==k).length)).join("");
+ const x=$("chips").scrollLeft;
+ $("chips").innerHTML=[["ALL",{n:"Tüm kurumlar"}],...Object.entries(ORGS)].map(([k,o])=>chip(k,o.n,sel==k,k=="ALL"?B.length:B.filter(p=>p.org==k).length)).join("");$("chips").scrollLeft=x;
+ for(const f in flags)$(f).setAttribute("aria-pressed",flags[f]);
+}
+const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 2.9 1.1-6.2L3 9.6l6.2-.9z"/></svg>',TICK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
+function drawList(){
+ const rows=data.filter(p=>pass(p));
+ $("list").innerHTML=rows.length?rows.map(p=>{const f=has("favs",p),r=has("read",p);return `<div class="row${r?" read":""}" data-k="${esc(key(p))}"><time datetime="${esc(p.date)}">${esc(fmt(p.date))}</time><span class="org" style="--c:${col(p.org)}">${esc((ORGS[p.org]||{n:p.org}).n)}</span><div class="t"><b>${esc(p.title)}</b>${isNew(p)&&!r?'<span class="new">Yeni</span>':""}${p.sum||p.desc?`<div class="sum"${p.sum?"":' lang="en"'}>${esc(p.sum||p.desc)}</div>`:""}<div>${esc((TYPES[p.type]||{}).n||"")} · ${esc(p.pub)}${p.note?" · "+esc(p.note):""}${p.ai?" · Özet yapay zekâ ile yazıldı":""}</div>${(p.ac||[]).map(x=>`<button class="tag" data-f="ac" data-v="${esc(x)}">${esc(x)}</button>`).join("")}${(p.topics||[]).map(x=>`<button class="tag" data-f="topic" data-v="${esc(x)}">${esc(x)}</button>`).join("")}</div><div class="act"><button class="ib fav" data-s="favs" aria-pressed="${f}" aria-label="Favori" title="${f?"Favorilerden çıkar":"Favorilere ekle"}">${STAR}</button><button class="ib rd" data-s="read" aria-pressed="${r}" aria-label="Okundu" title="${r?"Okunmadı yap":"Okundu yap"}">${TICK}</button><a class="open" href="${esc(safeUrl(p.url))}" target="_blank" rel="noopener">Aç</a></div></div>`}).join(""):`<div class="empty">${flags.onlyFav&&!Account.count("favs")?"Henüz favorin yok. Bir kaydın yanındaki yıldıza bas.":"Bu süzgeçlere uyan kayıt yok."}</div>`;
+}
+const draw=()=>{drawChips();drawChart();drawList()};
+$("chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(b){sel=b.dataset.k;LS.set("hy-org",sel);draw()}});
+$("types").addEventListener("click",e=>{const b=e.target.closest(".chip");if(b){typ=b.dataset.k;LS.set("hy-type",typ);draw()}});
+for(const f in flags)$(f).addEventListener("click",()=>{flags[f]=!flags[f];draw()});
+[ac,topic].forEach(x=>x.addEventListener("change",draw));q.addEventListener("input",draw);
+addEventListener("resize",drawChart);
+$("list").addEventListener("click",e=>{
+ const k=(e.target.closest(".row")||{dataset:{}}).dataset.k,b=e.target.closest(".ib"),g=e.target.closest(".tag");
+ if(b){const s=b.dataset.s;Account.toggle(s,k);const n=[...document.querySelectorAll(".row")].find(r=>r.dataset.k==k);if(n)n.querySelector(`[data-s=${s}]`).focus()}
+ else if(g){$(g.dataset.f).value=g.dataset.v;draw();$(g.dataset.f).focus()}
+ else if(e.target.closest(".open"))Account.toggle("read",k,true);
+});
+Account.onChange(draw);
+const bad=(ST&&ST.errors)||{};
+$("src").innerHTML=SOURCES.map(s=>{const e=bad[s.id],st=s.man?["off","Otomatik izlenemiyor"]:e?["off","Son kontrolde okunamadı"]:s.on?["on","Yayında"]:["off","Son 12 ayda sayı yok"];return `<div class="card"><span class="org" style="--c:${col(s.org)}">${esc((ORGS[s.org]||{n:s.org}).n)}</span><h3>${esc(s.pub)}</h3><span class="st ${st[0]}">${st[1]}</span><p>${esc(s.freq)}</p>${e?`<p>${/403/.test(e)?"Site otomatik erişimi engelliyor; yeni sayı için resmi sayfaya bak.":"Bir sonraki günlük kontrolde yeniden denenecek."}</p>`:""}${s.man?"":`<p>Son sayı: ${esc((data.find(p=>p.pub==s.pub)||{}).title||s.last)}</p>`}<a href="${esc(safeUrl(s.check))}" target="_blank" rel="noopener">Resmi sayfa</a></div>`}).join("");
+draw();
 const f=document.getElementById("foot");
 if(ST&&ST.last_check){const p=document.createElement("p");const errs=Object.keys(ST.errors||{});p.textContent="Son otomatik kontrol: "+new Date(ST.last_check).toLocaleString("tr-TR")+(errs.length?" · Okunamayan kaynak: "+errs.join(", "):"");f.prepend(p)}
 }
 Promise.all([fetch("data.json",{cache:"no-store"}).then(r=>r.json()),fetch("status.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null)])
-.then(([d,st])=>render(d,st)).catch(()=>{document.getElementById("list").innerHTML='<div class="empty">Veri yüklenemedi.</div>'});
+.then(([d,st])=>render(d,st)).catch(e=>{console.error(e);document.getElementById("list").innerHTML='<div class="empty">Veri yüklenemedi.</div>'});
+
+/* GİRİŞ EKRANI */
+const dlg=document.getElementById("dlg"),btn=document.getElementById("acc");
+let mode="in";
+const label=()=>{btn.textContent=Account.email||"Giriş yap";if(Account.email)btn.setAttribute("aria-label","Hesabım: "+Account.email);else btn.removeAttribute("aria-label")};
+const field=(id,l,type,auto,extra="")=>`<label>${l}<input id="${id}" type="${type}" autocomplete="${auto}" required ${extra}></label>`;
+function view(m,msg="",good=false){
+ mode=m;const e0=(document.getElementById("em")||{}).value||"",note=`<p class="msg${good?" good":""}" role="status">${esc(msg)}</p>`,close='<button class="btn sec" type="button" data-a="close">Kapat</button>';
+ const n=`${Account.count("favs")} favori, ${Account.count("read")} okundu`;
+ dlg.innerHTML=
+ !Account.ready?`<h2 id="dlgT">Giriş yap</h2><p>Hesap sistemi henüz kurulmadı. Favori ve okundu işaretlerin şimdilik yalnızca bu tarayıcıda saklanıyor (${n}).</p><form>${close}</form>`:
+ m=="me"?`<h2 id="dlgT">Hesabım</h2><p>${esc(Account.email)}<br>Profilinde: ${n}.</p><form>${note}<button class="btn" type="button" data-a="out">Çıkış yap</button>${close}<button class="lnk" type="button" data-a="del">Hesabımı sil</button></form>`:
+ m=="del"?`<h2 id="dlgT">Hesabı sil</h2><p>Hesabın ve profilindeki tüm işaretler kalıcı olarak silinir. Onaylamak için parolanı yaz.</p><form>${field("pw","Parola","password","current-password")}${note}<button class="btn">Kalıcı olarak sil</button><button class="btn sec" type="button" data-a="me">Vazgeç</button></form>`:
+ m=="reset"?`<h2 id="dlgT">Parolanı sıfırla</h2><p>E-postana bir sıfırlama bağlantısı göndereceğiz.</p><form>${field("em","E-posta","email","username")}${note}<button class="btn">Bağlantı gönder</button><button class="lnk" type="button" data-a="in">Girişe dön</button></form>`:
+ `<h2 id="dlgT">${m=="up"?"Hesap aç":"Giriş yap"}</h2><p>Favorilerin ve okudukların profilinde saklanır, her cihazda görünür. Bu tarayıcıdaki işaretler de eklenir.</p><form>${field("em","E-posta","email","username")}${field("pw","Parola","password",m=="up"?"new-password":"current-password",m=="up"?'minlength="6"':"")}${note}<button class="btn">${m=="up"?"Hesap aç":"Giriş yap"}</button><button class="lnk" type="button" data-a="${m=="up"?"in":"up"}">${m=="up"?"Zaten hesabım var":"Hesabım yok, yeni aç"}</button>${m=="in"?'<button class="lnk" type="button" data-a="reset">Parolamı unuttum</button>':""}${close}</form>`;
+ const em=document.getElementById("em");if(em&&e0)em.value=e0;
+}
+btn.addEventListener("click",()=>{view(Account.email?"me":"in");dlg.showModal()});
+dlg.addEventListener("click",async e=>{if(e.target==dlg)return dlg.close();const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a;if(a=="close")dlg.close();else if(a=="out"){b.disabled=true;await Account.signOut();dlg.close()}else view(a)});
+dlg.addEventListener("submit",async e=>{
+ e.preventDefault();const m=mode,b=dlg.querySelector("form .btn"),v=id=>(document.getElementById(id)||{}).value,msg=dlg.querySelector(".msg");b.disabled=true;msg.textContent="";
+ try{
+  if(m=="reset"){await Account.reset(v("em").trim());view("in","Bu adrese kayıtlı bir hesap varsa sıfırlama bağlantısı gönderildi.",true)}
+  else if(m=="del"){await Account.remove(v("pw"));dlg.close()}
+  else{await Account[m=="up"?"signUp":"signIn"](v("em").trim(),v("pw"));dlg.close()}
+ }catch(x){if(Account.email&&m!="del")view("me","Giriş yapıldı ama profil eşitlenemedi: "+x.message);else msg.textContent=x.message}finally{b.disabled=false}
+});
+Account.onChange(label);Account.init();
 }
 </script>
 </body>
