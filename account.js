@@ -5,11 +5,14 @@ const Account=(()=>{
 const LS={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const FIELDS=["favs","read"];
 let cfg=null,ses=LS.get("hy-session",null),tok=null,flushing=null,refreshing=null;
+/* Supabase e-posta ister; yalın kullanıcı adı bu alan adıyla tamamlanır (bu adrese posta gönderilmez). */
+const DOMAIN="@ertsolution.github.io";
+const toEmail=u=>{u=u.trim();if(u.includes("@"))return u;u=u.toLowerCase();if(!/^[a-z0-9][a-z0-9._-]{2,29}$/.test(u))throw new Error("Kullanıcı adı 3-30 karakter olmalı; Türkçe harf ve boşluk içeremez.");return u+DOMAIN};
 const sets=Object.fromEntries(FIELDS.map(f=>[f,new Set(LS.get("hy-"+f,[]))]));
 const listeners=[];
 const changed=()=>listeners.forEach(f=>f());
 const store=()=>FIELDS.forEach(f=>LS.set("hy-"+f,[...sets[f]]));
-const ERR={user_already_exists:"Bu e-posta ile zaten bir hesap var.",email_exists:"Bu e-posta ile zaten bir hesap var.",invalid_credentials:"E-posta veya parola hatalı.",email_not_confirmed:"Önce e-postana gelen doğrulama bağlantısını aç.",email_address_invalid:"E-posta adresi geçersiz.",validation_failed:"E-posta veya parola geçersiz.",weak_password:"Parola yeterince güçlü değil (en az 6 karakter).",same_password:"Yeni parola eskisiyle aynı olamaz.",over_request_rate_limit:"Çok fazla deneme yapıldı. Biraz sonra yeniden dene.",over_email_send_rate_limit:"Çok fazla e-posta istendi. Biraz sonra yeniden dene.",user_banned:"Bu hesap kapatılmış.",signup_disabled:"Yeni hesap açma kapalı.",email_provider_disabled:"E-posta ile giriş bu projede açılmamış."};
+const ERR={user_already_exists:"Bu adla zaten bir hesap var.",email_exists:"Bu adla zaten bir hesap var.",invalid_credentials:"Kullanıcı adı veya parola hatalı.",email_not_confirmed:"Önce e-postana gelen doğrulama bağlantısını aç.",email_address_invalid:"E-posta adresi geçersiz.",validation_failed:"E-posta veya parola geçersiz.",weak_password:"Parola yeterince güçlü değil (en az 6 karakter).",same_password:"Yeni parola eskisiyle aynı olamaz.",over_request_rate_limit:"Çok fazla deneme yapıldı. Biraz sonra yeniden dene.",over_email_send_rate_limit:"Çok fazla e-posta istendi. Biraz sonra yeniden dene.",user_banned:"Bu hesap kapatılmış.",signup_disabled:"Yeni hesap açma kapalı.",email_provider_disabled:"E-posta ile giriş bu projede açılmamış."};
 async function call(path,{method="POST",body,token,headers}={}){
  let r;try{r=await fetch(cfg.supabaseUrl+path,{method,headers:{apikey:cfg.supabaseKey,"Content-Type":"application/json",...(token?{Authorization:"Bearer "+token}:{}),...headers},body:body&&JSON.stringify(body)})}
  catch(e){throw new Error("Bağlantı kurulamadı. İnternetini kontrol edip yeniden dene.")}
@@ -69,17 +72,17 @@ return{
   changed();return v;
  },
  onChange(f){listeners.push(f)},
- get ready(){return!!cfg},get email(){return cfg&&ses?ses.email:null},
+ get ready(){return!!cfg},get email(){return cfg&&ses?ses.email.replace(DOMAIN,""):null},
  has:(f,k)=>sets[f].has(k),count:f=>sets[f].size,
  toggle(f,k,on=!sets[f].has(k)){
   if(on===sets[f].has(k))return;sets[f][on?"add":"delete"](k);store();
   if(ses){LS.set("hy-queue",[...LS.get("hy-queue",[]),{f,add:on,k:[k]}]);if(cfg)flush().catch(e=>console.warn("Kayıt bekliyor:",e.message))}
   changed();
  },
- signIn:async(email,password)=>enter(await auth("token?grant_type=password",{email,password})),
+ signIn:async(user,password)=>enter(await auth("token?grant_type=password",{email:toEmail(user),password})),
  /* false: önce e-posta doğrulanmalı */
- async signUp(email,password){const b=await auth("signup?"+back(),{email,password});if(!b.access_token)return false;await enter(b);return true},
- reset:email=>auth("recover?"+back(),{email}),
+ async signUp(user,password){const b=await auth("signup?"+back(),{email:toEmail(user),password});if(!b.access_token)return false;await enter(b);return true},
+ async reset(user){if(!user.includes("@"))throw new Error("Kullanıcı adıyla açılan hesapta e-posta yok; parola yalnızca giriş yapılmışken değiştirilebilir.");return auth("recover?"+back(),{email:user.trim()})},
  newPassword:async password=>auth("user",{password},{method:"PUT",token:await token()}),
  async signOut(){await flush().catch(()=>{});try{await auth("logout?scope=local",{},{token:await token()})}catch(e){}clear()},
  async remove(password){begin(await auth("token?grant_type=password",{email:ses.email,password}));await rest("rpc/delete_account",{body:{}});clear()}

@@ -28,6 +28,8 @@ FAA, ICAO, EASA, EUROCONTROL, Flight Safety Foundation, AAIB, BEA, TSB, NASA ASR
 4. Project URL ve publishable (anon) key değerlerini `config.json` dosyasına yaz. Bu ikisi gizli değildir; veriyi koruyan `supabase.sql` içindeki erişim kurallarıdır. `service_role` / secret anahtarını asla yazma.
 5. (İsteğe bağlı) "Parolamı unuttum" için: Authentication > URL Configuration altında Site URL ve Redirect URLs alanlarına sitenin tam adresini, Authentication > Emails > SMTP Settings altında kendi SMTP bilgilerini yaz (Gmail: `smtp.gmail.com`, port 465, uygulama şifresi). Hazır e-posta gönderimi çok sınırlıdır.
 
+Girişte e-posta yerine yalın kullanıcı adı da kullanılabilir; bu hesaplarda "Parolamı unuttum" çalışmaz, parola **Hesabım** ekranından değiştirilir.
+
 Ücretsiz proje kullanılmayınca duraklatıldığı için günlük tarama veritabanına küçük bir istek atar.
 
 ## Türkçe özetler (isteğe bağlı)
