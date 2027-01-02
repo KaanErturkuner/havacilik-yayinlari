@@ -1,17 +1,14 @@
 {
-  "last_check": "2027-01-01T13:22:12+00:00",
+  "last_check": "2027-01-02T12:00:23+00:00",
   "ok": [
     "faa-safety-briefing",
     "easa-sib",
     "easa-asr",
     "easa-asrr",
-    "icao-journal",
     "hindsight",
     "aerosafety-world",
     "aaib-api",
-    "bea-notified",
     "tsb-table",
-    "asrs-callback",
     "ntsb-aviation",
     "ueim-hava",
     "shgm-bulten",
@@ -21,6 +18,10 @@
     "sust-aviation",
     "taic-aviation"
   ],
-  "errors": {},
+  "errors": {
+    "icao-journal": "https://www.icao.int/publications/icao-journal: HTTPError: HTTP Error 403: Forbidden",
+    "bea-notified": "https://bea.aero/en/investigation-reports/notified-events/: URLError: <urlopen error timed out>",
+    "asrs-callback": "https://asrs.arc.nasa.gov/publications/callback.html: URLError: <urlopen error [Errno 101] Network is unreachable>"
+  },
   "new": 0
 }
